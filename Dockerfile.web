@@ -1,0 +1,10 @@
+FROM python:3.12
+WORKDIR /app
+RUN pip install flask grpcio grpcio-tools
+COPY bacterie_pb2.py .
+COPY bacterie_pb2.pyi .
+COPY bacterie_pb2_grpc.py .
+COPY app.py .
+COPY templates/ templates/
+EXPOSE 5000
+CMD ["python", "app.py"]

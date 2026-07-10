@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bactérie</title>
+</head>
+<body>
+    <h1>Simulation de Bactérie</h1>
+
+    <h2>État actuel : {{ bacterie.etat }}</h2>
+    <h2>Volume : {{ "%.4f"|format(bacterie.volume) }} m³</h2>
+
+    <h3>Changer l'état :</h3>
+    <form id="transition-form">
+        <button type="button" onclick="transition('hypertrophie')">
+            Hypertrophie (+10%)
+        </button>
+        <button type="button" onclick="transition('atrophie')">
+            Atrophie (-5%)
+        </button>
+        <button type="button" onclick="transition('stable_vivant')">
+            Stable Vivant
+        </button>
+        <button type="button" onclick="transition('stable_impasse')">
+            Stable Impasse
+        </button>
+    </form>
+
+    <div id="resultat"></div>
+
+    <script>
+        function transition(etat) {
+            const formData = new FormData();
+            formData.append('etat', etat);
+
+            fetch('/transition', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.querySelector('h2:first-of-type').textContent = 
+                    'État actuel : ' + data.etat;
+                document.querySelector('h2:last-of-type').textContent = 
+                    'Volume : ' + data.volume.toFixed(4) + ' m³';
+                document.getElementById('resultat').innerHTML = 
+                    'États joignables : ' + data.etats_joignables.join(', ');
+            });
+        }
+    </script>
+</body>
+</html>

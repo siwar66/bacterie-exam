@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stable-vivant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stable-vivant
+  template:
+    metadata:
+      labels:
+        app: stable-vivant
+    spec:
+      containers:
+      - name: stable-vivant
+        image: bacterie-stable-vivant:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 50051
+        - containerPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hypertrophie
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hypertrophie
+  template:
+    metadata:
+      labels:
+        app: hypertrophie
+    spec:
+      containers:
+      - name: hypertrophie
+        image: bacterie-hypertrophie:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 50051
+        - containerPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atrophie
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atrophie
+  template:
+    metadata:
+      labels:
+        app: atrophie
+    spec:
+      containers:
+      - name: atrophie
+        image: bacterie-atrophie:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 50051
+        - containerPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stable-impasse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stable-impasse
+  template:
+    metadata:
+      labels:
+        app: stable-impasse
+    spec:
+      containers:
+      - name: stable-impasse
+        image: bacterie-stable-impasse:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 50051
+        - containerPort: 8001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bacterie-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bacterie-web
+  template:
+    metadata:
+      labels:
+        app: bacterie-web
+    spec:
+      containers:
+      - name: bacterie-web
+        image: bacterie-web:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
